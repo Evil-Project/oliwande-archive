@@ -432,7 +432,6 @@ function render() {
     if (!showRisky && post.risky === true) return false;
     if (active.status && !active.status.includes(isConfirmed(post) ? 'confirmed' : 'possibly_related')) return false;
     if (active.source && !active.source.includes(post.source)) return false;
-    if (active.media && !post.media.length) return false;
     return !query || [post.author, post.author_handle, post.artist, post.title, post.text,
       ...post.media.map(m => m.original_filename)].some(s => s?.toLowerCase().includes(query));
   });
